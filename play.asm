@@ -762,11 +762,7 @@ ur_copy:
 ur_done:
     rts
 
-rim_gfx:
-    !byte %10001000, %00000000, %00100010, %00000000
-    !byte %10001000, %00000000, %00100010, %00000000
-    !byte %00000000, %01000100, %00000000, %00010001
-    !byte %00000000, %01000100, %00000000, %00010001
+!source "gfx/rim_gfx.asm"     ; the two rim patterns (assets_src/rim_gfx.aseprite)
 
 ; ---- status row: the clock and the thread left ----
 upd_status:

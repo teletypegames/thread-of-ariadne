@@ -262,79 +262,10 @@ fadetbl:                 ; each color, one step darker
     !byte $00, $0f, $09, $0c, $0b, $0b, $00, $08
     !byte $02, $00, $02, $00, $0b, $05, $06, $0c
 
-; ---- the custom tiles ----
-tile_gfx:                ; CH_WALL: veined marble
-    !byte %11111111
-    !byte %11111111
-    !byte %11011111
-    !byte %11101111
-    !byte %11111111
-    !byte %11111011
-    !byte %11111101
-    !byte %11111111
-                         ; CH_TUR: the upper-right half
-    !byte %11111111
-    !byte %01111111
-    !byte %00111111
-    !byte %00011111
-    !byte %00001111
-    !byte %00000111
-    !byte %00000011
-    !byte %00000001
-                         ; CH_TLR: the lower-right half
-    !byte %00000001
-    !byte %00000011
-    !byte %00000111
-    !byte %00001111
-    !byte %00011111
-    !byte %00111111
-    !byte %01111111
-    !byte %11111111
-                         ; CH_TLL: the lower-left half
-    !byte %10000000
-    !byte %11000000
-    !byte %11100000
-    !byte %11110000
-    !byte %11111000
-    !byte %11111100
-    !byte %11111110
-    !byte %11111111
-                         ; CH_TUL: the upper-left half
-    !byte %11111111
-    !byte %11111110
-    !byte %11111100
-    !byte %11111000
-    !byte %11110000
-    !byte %11100000
-    !byte %11000000
-    !byte %10000000
-                         ; CH_PILLAR: a Cretan column, wide at
-    !byte %11111111      ; the capital and the base
-    !byte %01111110
-    !byte %00111100
-    !byte %00111100
-    !byte %00111100
-    !byte %00111100
-    !byte %01111110
-    !byte %11111111
-                         ; CH_THREAD: a knot of the red thread
-    !byte %00000000
-    !byte %00011000
-    !byte %00100100
-    !byte %01011010
-    !byte %01011010
-    !byte %00100100
-    !byte %00011000
-    !byte %00000000
-                         ; CH_RIM: the light outside
-    !byte %10001000
-    !byte %00000000
-    !byte %00100010
-    !byte %00000000
-    !byte %10001000
-    !byte %00000000
-    !byte %00100010
-    !byte %00000000
+; ---- the custom tiles (assets_src/tile_gfx.aseprite, exported by WarpEngine
+; Paint): CH_WALL veined marble, CH_TUR/TLR/TLL/TUL the diagonal halves,
+; CH_PILLAR a Cretan column, CH_THREAD a knot of the thread, CH_RIM the light ----
+!source "gfx/tile_gfx.asm"
 
 ; ---- graphics layer variables ----
 sprxl:    !fill 8, 0     ; sprite pixel positions (x low/high, y)
@@ -362,56 +293,10 @@ fadehalf: !byte 0        ; which color RAM half is next
 ; start below it ----
 !if * < $2000 { !fill $2000 - *, 0 }
 !align 63, 0
-spr_hero0:               ; Theseus: a crested helmet...
-    !byte %01100000, 0, 0
-    !byte %00111100, 0, 0
-    !byte %01111110, 0, 0
-    !byte %11011011, 0, 0
-    !byte %11111111, 0, 0
-    !byte %01111110, 0, 0
-    !byte %00111100, 0, 0
-    !byte %00100100, 0, 0
-    !fill 40, 0
-spr_hero1:               ; ...that bobs as he goes
-    !byte %00000000, 0, 0
-    !byte %01100000, 0, 0
-    !byte %00111100, 0, 0
-    !byte %01111110, 0, 0
-    !byte %11011011, 0, 0
-    !byte %11111111, 0, 0
-    !byte %01111110, 0, 0
-    !byte %01000010, 0, 0
-    !fill 40, 0
-spr_sel0:                ; Ariadne's selector: four brackets
-    !byte %11100111, 0, 0
-    !byte %10000001, 0, 0
-    !byte %10000001, 0, 0
-    !byte %00000000, 0, 0
-    !byte %00000000, 0, 0
-    !byte %10000001, 0, 0
-    !byte %10000001, 0, 0
-    !byte %11100111, 0, 0
-    !fill 40, 0
-spr_mino0:               ; the minotaur: horns up...
-    !byte %10000001, 0, 0
-    !byte %11000011, 0, 0
-    !byte %01111110, 0, 0
-    !byte %01011010, 0, 0
-    !byte %01111110, 0, 0
-    !byte %00111100, 0, 0
-    !byte %00100100, 0, 0
-    !byte %00011000, 0, 0
-    !fill 40, 0
-spr_mino1:               ; ...and lowered for the charge
-    !byte %00000000, 0, 0
-    !byte %10000001, 0, 0
-    !byte %11111111, 0, 0
-    !byte %01011010, 0, 0
-    !byte %01111110, 0, 0
-    !byte %00111100, 0, 0
-    !byte %00100100, 0, 0
-    !byte %00011000, 0, 0
-    !fill 40, 0
+; (assets_src/*.aseprite, exported by WarpEngine Paint)
+!source "gfx/spr_hero.asm"    ; Theseus: a crested helmet that bobs
+!source "gfx/spr_sel.asm"     ; Ariadne's selector: four brackets
+!source "gfx/spr_mino.asm"    ; the minotaur: horns up / lowered for the charge
 
 SPR_HERO = spr_hero0 DIV 64
 SPR_SEL  = spr_sel0 DIV 64

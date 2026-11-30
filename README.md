@@ -131,4 +131,13 @@ x64sc +sound -warp -limitcycles 15000000 -exitscreenshot shot.png \
   the driver, the four tunes and their patterns
 - `gfx.asm` - RAM charset with the custom tiles, the sprite engine
   and the fade-to-black transition
+- `assets_src/*.aseprite` - the graphics: the sprites (`spr_*`, 24×21
+  hires, the 8×8 art in the top-left corner), the custom tiles
+  (`tile_gfx`), the rim's two patterns (`rim_gfx`) and the intro's
+  letters (`glyph_*`) as hires character sets; edit them in the
+  WarpEngine Toolbox's Paint (or Aseprite/LibreSprite)
+- `gfx/*.asm` - generated from `assets_src` by *WarpEngine: Export
+  Sprite* / *Export All Sprites*; do not edit them by hand
+- `.warpengine/paint.json` - the project's shared C64 colors for
+  Paint (background black)
 - `script.asm` - scripted joysticks for the test builds
