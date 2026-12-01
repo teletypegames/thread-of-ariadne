@@ -138,6 +138,6 @@ x64sc +sound -warp -limitcycles 15000000 -exitscreenshot shot.png \
   WarpEngine Toolbox's Paint (or Aseprite/LibreSprite)
 - `gfx/*.asm` - generated from `assets_src` by *WarpEngine: Export
   Sprite* / *Export All Sprites*; do not edit them by hand
-- `.warpengine/paint.json` - the project's shared C64 colors for
+- `we.paint.json` - the project's shared C64 colors for
   Paint (background black)
 - `script.asm` - scripted joysticks for the test builds
