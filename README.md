@@ -110,6 +110,7 @@ x64sc +sound -warp -limitcycles 15000000 -exitscreenshot shot.png \
 
 ## Files
 
+- `lib/acmelib/` - [acmelib](https://git.teletypegames.org/libs/acmelib) 1.1.0 (a git subtree, never edited here): the screen and text routines, the big letters, the wash, input, the RNG, the effect driver, the Blessing tracker, the Teletype Games intro and credits
 - `main.asm` - entry point, BASIC stub, per-frame state machine,
   the border/status-band raster work
 - `defs.asm` - registers, constants, zero page, RAM tables, macros
